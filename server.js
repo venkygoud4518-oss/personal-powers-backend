@@ -11,7 +11,7 @@ const {
 } = require("./powers");
 
 const app = express();
-const PORT = 5001;
+const PORT = process.env.PORT || 5001;
 
 const client = new MongoClient(process.env.MONGODB_URI);
 let usersCollection;
@@ -186,6 +186,6 @@ app.get("/api/selections/:userId", async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Backend server running on http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Backend server running on port ${PORT}`);
 });
